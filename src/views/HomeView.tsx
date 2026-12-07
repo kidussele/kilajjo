@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, Sun, Moon } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { formatCurrency, formatPips, formatR } from '../utils/format';
+import { Reveal, RevealGroup, RevealItem } from '../components/ScrollReveal';
 
 export const HomeView: React.FC = () => {
   const {
@@ -85,7 +86,7 @@ export const HomeView: React.FC = () => {
       <main id="top" className="flex-1">
         {/* 1. Hero Section */}
         <section className="max-w-6xl mx-auto px-5 lg:px-8 pt-12 pb-16 lg:pt-20 lg:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-          <div className="lg:col-span-7 flex flex-col justify-between gap-8">
+          <Reveal className="lg:col-span-7 flex flex-col justify-between gap-8" duration={1.1} distance={32}>
             <div className="flex flex-col gap-5">
               <p className="text-xs font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant tracking-wide">
                 Institutional Forex Journal · Prop Firm Guardrails · MT5 Bridge
@@ -119,10 +120,16 @@ export const HomeView: React.FC = () => {
                 Inspect Trade Ledger
               </button>
             </div>
-          </div>
+          </Reveal>
 
           {/* Live Interactive Terminal Snapshot */}
-          <aside className="lg:col-span-5 rounded-xl bg-light-surface-container-low/86 dark:bg-dark-surface-container/82 border border-light-outline-variant dark:border-dark-outline-variant p-6 flex flex-col justify-between gap-5">
+          <Reveal
+            className="lg:col-span-5 flex"
+            delay={0.18}
+            duration={1.15}
+            distance={36}
+          >
+            <aside className="w-full rounded-xl bg-light-surface-container-low/86 dark:bg-dark-surface-container/82 border border-light-outline-variant dark:border-dark-outline-variant p-6 flex flex-col justify-between gap-5">
             <div className="flex items-start justify-between gap-4 border-b border-light-outline-variant dark:border-dark-outline-variant pb-4">
               <div>
                 <div className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -204,36 +211,40 @@ export const HomeView: React.FC = () => {
               </button>
             </div>
           </aside>
+          </Reveal>
         </section>
 
         {/* 2. Core Capabilities Bento Grid */}
         <section id="capabilities" className="max-w-6xl mx-auto px-5 lg:px-8 py-12 lg:py-16">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div>
-              <h2 className="font-display font-bold text-2xl sm:text-3xl tracking-tight text-balance">
-                Four desks unified in one ledger
-              </h2>
-              <p className="text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1.5 max-w-xl">
-                Every execution ties price levels, ICT confluences, risk limits, and psychology into
-                a single auditable record.
-              </p>
+          <Reveal duration={1.0} distance={26}>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <h2 className="font-display font-bold text-2xl sm:text-3xl tracking-tight text-balance">
+                  Four desks unified in one ledger
+                </h2>
+                <p className="text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1.5 max-w-xl">
+                  Every execution ties price levels, ICT confluences, risk limits, and psychology into
+                  a single auditable record.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => enterWorkspace('analytics')}
+                className="text-xs font-semibold text-blue-accent hover:underline whitespace-nowrap shrink-0 self-start sm:self-auto"
+              >
+                View Performance Analytics
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={() => enterWorkspace('analytics')}
-              className="text-xs font-semibold text-blue-accent hover:underline whitespace-nowrap shrink-0 self-start sm:self-auto"
-            >
-              View Performance Analytics
-            </button>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <RevealGroup className="grid grid-cols-1 md:grid-cols-3 gap-5" stagger={0.14}>
             {/* 01 - Wide */}
+            <RevealItem className="md:col-span-2 flex" duration={0.95} distance={28}>
             <button
               id="prop-desk"
               type="button"
               onClick={() => enterWorkspace('prop-firms')}
-              className="md:col-span-2 text-left rounded-xl bg-light-surface-container-low/86 dark:bg-dark-surface-container/82 border border-light-outline-variant dark:border-dark-outline-variant p-6 flex flex-col justify-between gap-6 hover:border-emerald-accent/60 transition-colors"
+              className="w-full text-left rounded-xl bg-light-surface-container-low/86 dark:bg-dark-surface-container/82 border border-light-outline-variant dark:border-dark-outline-variant p-6 flex flex-col justify-between gap-6 hover:border-emerald-accent/60 transition-colors"
             >
               <div className="flex flex-col gap-2">
                 <span className="font-mono text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -275,12 +286,14 @@ export const HomeView: React.FC = () => {
                 </div>
               </div>
             </button>
+            </RevealItem>
 
             {/* 02 */}
+            <RevealItem className="flex" duration={0.95} distance={28}>
             <button
               type="button"
               onClick={() => enterWorkspace('strategies')}
-              className="text-left rounded-xl bg-light-surface-container-low/86 dark:bg-dark-surface-container/82 border border-light-outline-variant dark:border-dark-outline-variant p-6 flex flex-col justify-between gap-6 hover:border-blue-accent/60 transition-colors"
+              className="w-full text-left rounded-xl bg-light-surface-container-low/86 dark:bg-dark-surface-container/82 border border-light-outline-variant dark:border-dark-outline-variant p-6 flex flex-col justify-between gap-6 hover:border-blue-accent/60 transition-colors"
             >
               <div className="flex flex-col gap-2">
                 <span className="font-mono text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -298,12 +311,14 @@ export const HomeView: React.FC = () => {
                 Silver Bullet · 72.7% WR · +2.8R avg
               </div>
             </button>
+            </RevealItem>
 
             {/* 03 */}
+            <RevealItem className="flex" duration={0.95} distance={28}>
             <button
               type="button"
               onClick={() => enterWorkspace('checklist')}
-              className="text-left rounded-xl bg-light-surface-container-low/86 dark:bg-dark-surface-container/82 border border-light-outline-variant dark:border-dark-outline-variant p-6 flex flex-col justify-between gap-6 hover:border-emerald-accent/60 transition-colors"
+              className="w-full text-left rounded-xl bg-light-surface-container-low/86 dark:bg-dark-surface-container/82 border border-light-outline-variant dark:border-dark-outline-variant p-6 flex flex-col justify-between gap-6 hover:border-emerald-accent/60 transition-colors"
             >
               <div className="flex flex-col gap-2">
                 <span className="font-mono text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -320,12 +335,14 @@ export const HomeView: React.FC = () => {
                 7-Step Verification · 61/64 Rule Compliance
               </div>
             </button>
+            </RevealItem>
 
             {/* 04 - Wide */}
+            <RevealItem className="md:col-span-2 flex" duration={0.95} distance={28}>
             <button
               type="button"
               onClick={() => enterWorkspace('mt5-sync')}
-              className="md:col-span-2 text-left rounded-xl bg-light-surface-container-low/86 dark:bg-dark-surface-container/82 border border-light-outline-variant dark:border-dark-outline-variant p-6 flex flex-col justify-between gap-6 hover:border-blue-accent/60 transition-colors"
+              className="w-full text-left rounded-xl bg-light-surface-container-low/86 dark:bg-dark-surface-container/82 border border-light-outline-variant dark:border-dark-outline-variant p-6 flex flex-col justify-between gap-6 hover:border-blue-accent/60 transition-colors"
             >
               <div className="flex flex-col gap-2">
                 <span className="font-mono text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -363,11 +380,13 @@ export const HomeView: React.FC = () => {
                 </div>
               </div>
             </button>
-          </div>
+            </RevealItem>
+          </RevealGroup>
         </section>
 
         {/* 3. Quantified Edge Proof Section */}
         <section id="proof" className="max-w-6xl mx-auto px-5 lg:px-8 py-12 lg:py-16">
+          <Reveal duration={1.05} distance={32}>
           <div className="rounded-xl bg-light-surface-container-low/86 dark:bg-dark-surface-container/82 border border-light-outline-variant dark:border-dark-outline-variant p-6 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6 flex flex-col gap-4">
               <span className="text-xs font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -410,10 +429,12 @@ export const HomeView: React.FC = () => {
               </div>
             </div>
           </div>
+          </Reveal>
         </section>
 
         {/* 4. Multi-Account Workspace Launcher */}
         <section id="accounts" className="max-w-6xl mx-auto px-5 lg:px-8 pt-6 pb-20">
+          <Reveal duration={1.05} distance={30}>
           <div className="rounded-xl bg-light-surface-container-low/86 dark:bg-dark-surface-container/82 border border-light-outline-variant dark:border-dark-outline-variant p-6 lg:p-10 flex flex-col gap-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
@@ -457,6 +478,7 @@ export const HomeView: React.FC = () => {
               ))}
             </div>
           </div>
+          </Reveal>
         </section>
       </main>
 

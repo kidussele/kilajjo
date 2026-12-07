@@ -4,10 +4,12 @@
  */
 
 import React from 'react';
+import { MotionConfig, motion } from 'motion/react';
 import { AppProvider, useApp } from './context/AppContext';
 import { Background3D } from './components/Background3D';
 import { Layout } from './components/Layout';
 import { TradeFormModal } from './components/TradeFormModal';
+import { SLOW_EASE } from './components/ScrollReveal';
 import { HomeView } from './views/HomeView';
 import { OverviewView } from './views/OverviewView';
 import { JournalView } from './views/JournalView';
@@ -31,7 +33,16 @@ const AppShell: React.FC = () => {
   const { activeView } = useApp();
 
   if (activeView === 'home') {
-    return <HomeView />;
+    return (
+      <motion.div
+        key="home"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.75, ease: SLOW_EASE }}
+      >
+        <HomeView />
+      </motion.div>
+    );
   }
 
   let viewNode: React.ReactNode;
@@ -103,15 +114,28 @@ const AppShell: React.FC = () => {
       viewNode = <OverviewView />;
   }
 
-  return <Layout>{viewNode}</Layout>;
+  return (
+    <Layout>
+      <motion.div
+        key={activeView}
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.65, ease: SLOW_EASE }}
+      >
+        {viewNode}
+      </motion.div>
+    </Layout>
+  );
 };
 
 export default function App() {
   return (
-    <AppProvider>
-      <Background3D />
-      <AppShell />
-      <TradeFormModal />
-    </AppProvider>
+    <MotionConfig reducedMotion="user">
+      <AppProvider>
+        <Background3D />
+        <AppShell />
+        <TradeFormModal />
+      </AppProvider>
+    </MotionConfig>
   );
 }

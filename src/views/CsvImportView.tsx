@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { Upload, FileSpreadsheet, CheckCircle2 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { Trade } from '../types';
+import { Reveal } from '../components/ScrollReveal';
 
 export const CsvImportView: React.FC = () => {
   const { state, activeAccount, importCsvTrades, setActiveView } = useApp();
@@ -125,14 +126,17 @@ export const CsvImportView: React.FC = () => {
 
   return (
     <div className="flex flex-col gap-5 max-w-4xl">
+      <Reveal duration={0.85} distance={20}>
       <div>
         <h1 className="font-display font-semibold text-xl">CSV Trade Import</h1>
         <p className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5">
           Upload broker statement exports from FTMO, cTrader, or MetaTrader into {activeAccount.shortName}
         </p>
       </div>
+      </Reveal>
 
       {/* Upload Zone */}
+      <Reveal delay={0.08} duration={0.95} distance={24}>
       <section className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-dashed border-light-outline dark:border-dark-outline p-8 flex flex-col items-center text-center gap-3">
         <Upload className="w-8 h-8 text-blue-accent" />
         <div>
@@ -181,8 +185,10 @@ export const CsvImportView: React.FC = () => {
           </div>
         )}
       </section>
+      </Reveal>
 
       {/* Import History */}
+      <Reveal delay={0.16} duration={1.0} distance={26}>
       <section className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
         <div className="px-5 py-3.5 border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-2">
           <FileSpreadsheet className="w-4 h-4 text-emerald-accent" />
@@ -206,6 +212,7 @@ export const CsvImportView: React.FC = () => {
           ))}
         </div>
       </section>
+      </Reveal>
     </div>
   );
 };

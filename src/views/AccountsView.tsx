@@ -3,6 +3,7 @@ import { Wallet, Plus, Check, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { AccountType } from '../types';
 import { formatCurrency } from '../utils/format';
+import { Reveal, RevealGroup, RevealItem } from '../components/ScrollReveal';
 
 export const AccountsView: React.FC = () => {
   const { state, activeAccount, setActiveAccountId, addAccount } = useApp();
@@ -50,6 +51,7 @@ export const AccountsView: React.FC = () => {
 
   return (
     <div className="flex flex-col gap-5">
+      <Reveal duration={0.85} distance={20}>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="font-display font-semibold text-xl">Trading Accounts</h1>
@@ -66,16 +68,17 @@ export const AccountsView: React.FC = () => {
           <span>Add Account</span>
         </button>
       </div>
+      </Reveal>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+      <RevealGroup className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4" stagger={0.11}>
         {state.accounts.map((acc) => {
           const isSelected = acc.id === activeAccount.id;
           return (
+            <RevealItem key={acc.id} className="flex">
             <button
-              key={acc.id}
               type="button"
               onClick={() => setActiveAccountId(acc.id)}
-              className={`text-left rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border p-5 flex flex-col gap-4 transition-colors ${
+              className={`w-full text-left rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border p-5 flex flex-col gap-4 transition-colors ${
                 isSelected
                   ? 'border-emerald-accent ring-1 ring-emerald-accent/40'
                   : 'border-light-outline-variant dark:border-dark-outline-variant hover:border-blue-accent/60'
@@ -118,9 +121,10 @@ export const AccountsView: React.FC = () => {
                 <span>{acc.totalTradesRecorded} trades · {acc.syncStatus}</span>
               </div>
             </button>
+            </RevealItem>
           );
         })}
-      </div>
+      </RevealGroup>
 
       {showAdd && (
         <div

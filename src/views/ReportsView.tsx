@@ -2,6 +2,7 @@ import React from 'react';
 import { FileSpreadsheet, Printer, Download } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { formatCurrency } from '../utils/format';
+import { Reveal } from '../components/ScrollReveal';
 
 export const ReportsView: React.FC = () => {
   const { activeAccount, accountTrades, showToast } = useApp();
@@ -39,6 +40,7 @@ export const ReportsView: React.FC = () => {
 
   return (
     <div className="flex flex-col gap-5 max-w-4xl">
+      <Reveal duration={0.85} distance={20}>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
         <div>
           <h1 className="font-display font-semibold text-xl">Reports &amp; Export</h1>
@@ -66,8 +68,10 @@ export const ReportsView: React.FC = () => {
           </button>
         </div>
       </div>
+      </Reveal>
 
       {/* Printable Tear Sheet */}
+      <Reveal delay={0.12} duration={1.0} distance={26}>
       <section className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-6 flex flex-col gap-5">
         <div className="flex items-start justify-between border-b border-light-outline-variant dark:border-dark-outline-variant pb-4">
           <div className="flex items-center gap-2.5">
@@ -155,6 +159,7 @@ export const ReportsView: React.FC = () => {
           </table>
         </div>
       </section>
+      </Reveal>
     </div>
   );
 };

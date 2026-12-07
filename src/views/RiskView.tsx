@@ -2,6 +2,7 @@ import React from 'react';
 import { ShieldAlert, Calculator, CheckCircle2, AlertTriangle, Activity } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { formatCurrency } from '../utils/format';
+import { Reveal, RevealGroup, RevealItem } from '../components/ScrollReveal';
 
 export const RiskView: React.FC = () => {
   const { activeAccount, setActiveView } = useApp();
@@ -22,6 +23,7 @@ export const RiskView: React.FC = () => {
   return (
     <div className="flex flex-col gap-5">
       {/* Header */}
+      <Reveal duration={0.85} distance={20}>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="font-display font-semibold text-xl">Risk Desk</h1>
@@ -38,10 +40,12 @@ export const RiskView: React.FC = () => {
           <span>Position Size Calculator</span>
         </button>
       </div>
+      </Reveal>
 
       {/* Guardrail Gauges */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <article className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4">
+      <RevealGroup className="grid grid-cols-1 lg:grid-cols-2 gap-5" stagger={0.14}>
+        <RevealItem className="flex">
+        <article className="w-full rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <ShieldAlert className="w-5 h-5 text-emerald-accent" />
@@ -85,8 +89,10 @@ export const RiskView: React.FC = () => {
             <span>Resets 00:00 Server Time</span>
           </div>
         </article>
+        </RevealItem>
 
-        <article className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4">
+        <RevealItem className="flex">
+        <article className="w-full rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Activity className="w-5 h-5 text-blue-accent" />
@@ -130,11 +136,13 @@ export const RiskView: React.FC = () => {
             <span>Floor: {formatCurrency(activeAccount.initialBalance - activeAccount.maxDrawdownLimit, sym)}</span>
           </div>
         </article>
-      </div>
+        </RevealItem>
+      </RevealGroup>
 
       {/* Risk Allocation & Protocol */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4">
+      <RevealGroup className="grid grid-cols-2 lg:grid-cols-4 gap-3" stagger={0.09}>
+        <RevealItem>
+        <div className="h-full rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4">
           <div className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Max Risk / Trade
           </div>
@@ -145,8 +153,10 @@ export const RiskView: React.FC = () => {
             {formatCurrency(riskPerTradeDollar, sym)} per R
           </div>
         </div>
+        </RevealItem>
 
-        <div className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4">
+        <RevealItem>
+        <div className="h-full rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4">
           <div className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Trades Today
           </div>
@@ -157,8 +167,10 @@ export const RiskView: React.FC = () => {
             {activeAccount.maxTradesPerDay - activeAccount.tradesToday} slots left
           </div>
         </div>
+        </RevealItem>
 
-        <div className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4">
+        <RevealItem>
+        <div className="h-full rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4">
           <div className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Daily Target Cap
           </div>
@@ -169,8 +181,10 @@ export const RiskView: React.FC = () => {
             +{formatCurrency((activeAccount.initialBalance * activeAccount.dailyProfitTargetPct) / 100, sym)}
           </div>
         </div>
+        </RevealItem>
 
-        <div className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4">
+        <RevealItem>
+        <div className="h-full rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4">
           <div className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Max Open Positions
           </div>
@@ -179,9 +193,11 @@ export const RiskView: React.FC = () => {
           </div>
           <div className="text-xs text-emerald-accent mt-0.5">Desk Flat</div>
         </div>
-      </div>
+        </RevealItem>
+      </RevealGroup>
 
       {/* Institutional Guardrail Rules */}
+      <Reveal delay={0.12} duration={1.0} distance={26}>
       <section className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-3">
         <h2 className="font-display font-semibold text-base">Automated Rule Enforcement</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -214,6 +230,7 @@ export const RiskView: React.FC = () => {
           </div>
         </div>
       </section>
+      </Reveal>
     </div>
   );
 };

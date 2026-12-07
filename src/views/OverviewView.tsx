@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { ShieldCheck, AlertTriangle, ArrowRight, GitCompareArrows } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { formatCurrency, formatPips, formatR } from '../utils/format';
+import { Reveal, RevealGroup, RevealItem } from '../components/ScrollReveal';
 
 type TimeframeKey = '1D' | '1W' | '1M' | '1Y';
 
@@ -202,7 +203,7 @@ export const OverviewView: React.FC = () => {
       {/* Top Grid: Account Equity + Equity Curve */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         {/* Left Column: Account Summary + Discipline */}
-        <div className="lg:col-span-4 flex flex-col gap-5">
+        <Reveal className="lg:col-span-4 flex flex-col gap-5" duration={0.95} distance={24}>
           <article className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4">
             <div className="flex items-center justify-between gap-2">
               <span className="text-sm font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -297,10 +298,11 @@ export const OverviewView: React.FC = () => {
               risk adherence, and stop-loss discipline.
             </p>
           </article>
-        </div>
+        </Reveal>
 
         {/* Right Column: Interactive Equity Curve */}
-        <article className="lg:col-span-8 rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col justify-between gap-4">
+        <Reveal className="lg:col-span-8 flex" delay={0.14} duration={1.05} distance={28}>
+        <article className="w-full rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col justify-between gap-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-3">
@@ -486,19 +488,23 @@ export const OverviewView: React.FC = () => {
             </div>
           )}
         </article>
+        </Reveal>
       </div>
 
       {/* 6 Performance KPIs */}
       <section aria-label="Performance metrics" className="flex flex-col gap-3">
-        <div className="flex items-center justify-between">
-          <h2 className="font-display font-semibold text-base">Performance</h2>
-          <span className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            Last 30 days
-          </span>
-        </div>
+        <Reveal duration={0.85} distance={18}>
+          <div className="flex items-center justify-between">
+            <h2 className="font-display font-semibold text-base">Performance</h2>
+            <span className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Last 30 days
+            </span>
+          </div>
+        </Reveal>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
-          <article className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4 flex flex-col justify-between gap-2">
+        <RevealGroup className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3" stagger={0.09}>
+          <RevealItem className="flex">
+          <article className="w-full rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4 flex flex-col justify-between gap-2">
             <span className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
               Total Trades
             </span>
@@ -511,8 +517,10 @@ export const OverviewView: React.FC = () => {
               </span>
             </div>
           </article>
+          </RevealItem>
 
-          <article className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4 flex flex-col justify-between gap-2">
+          <RevealItem className="flex">
+          <article className="w-full rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4 flex flex-col justify-between gap-2">
             <span className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
               Win Rate
             </span>
@@ -525,8 +533,10 @@ export const OverviewView: React.FC = () => {
               </span>
             </div>
           </article>
+          </RevealItem>
 
-          <article className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4 flex flex-col justify-between gap-2">
+          <RevealItem className="flex">
+          <article className="w-full rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4 flex flex-col justify-between gap-2">
             <span className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
               Profit Factor
             </span>
@@ -535,8 +545,10 @@ export const OverviewView: React.FC = () => {
               <span className="font-mono text-xs text-emerald-accent">+0.24</span>
             </div>
           </article>
+          </RevealItem>
 
-          <article className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4 flex flex-col justify-between gap-2">
+          <RevealItem className="flex">
+          <article className="w-full rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4 flex flex-col justify-between gap-2">
             <span className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
               Avg Risk:Reward
             </span>
@@ -545,8 +557,10 @@ export const OverviewView: React.FC = () => {
               <span className="font-mono text-xs text-blue-accent">+0.74R</span>
             </div>
           </article>
+          </RevealItem>
 
-          <article className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4 flex flex-col justify-between gap-2">
+          <RevealItem className="flex">
+          <article className="w-full rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4 flex flex-col justify-between gap-2">
             <span className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
               Net Profit
             </span>
@@ -562,8 +576,10 @@ export const OverviewView: React.FC = () => {
               </span>
             </div>
           </article>
+          </RevealItem>
 
-          <article className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4 flex flex-col justify-between gap-2">
+          <RevealItem className="flex">
+          <article className="w-full rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4 flex flex-col justify-between gap-2">
             <span className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
               Max Drawdown
             </span>
@@ -577,13 +593,14 @@ export const OverviewView: React.FC = () => {
               </span>
             </div>
           </article>
-        </div>
+          </RevealItem>
+        </RevealGroup>
       </section>
 
       {/* Bottom Grid: Edge & Insights + Recent Trades */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Edge & Insights */}
-        <section className="lg:col-span-5 flex flex-col gap-3">
+        <Reveal className="lg:col-span-5 flex flex-col gap-3" duration={1.0} distance={26}>
           <h2 className="font-display font-semibold text-base">Edge &amp; Insights</h2>
           <div className="grid grid-cols-2 gap-3">
             <article className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4 flex flex-col gap-1">
@@ -647,10 +664,10 @@ export const OverviewView: React.FC = () => {
               3x · -{sym}640
             </span>
           </button>
-        </section>
+        </Reveal>
 
         {/* Recent Trades */}
-        <section className="lg:col-span-7 flex flex-col gap-3">
+        <Reveal className="lg:col-span-7 flex flex-col gap-3" delay={0.14} duration={1.0} distance={26}>
           <div className="flex items-center justify-between">
             <h2 className="font-display font-semibold text-base">Recent Trades</h2>
             <button
@@ -711,7 +728,7 @@ export const OverviewView: React.FC = () => {
               );
             })}
           </div>
-        </section>
+        </Reveal>
       </div>
     </div>
   );

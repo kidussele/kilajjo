@@ -3,6 +3,7 @@ import { CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { NOVEMBER_BASELINE_DAILY_PNL } from '../data/seedData';
 import { formatCurrency } from '../utils/format';
+import { Reveal, RevealGroup, RevealItem } from '../components/ScrollReveal';
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
@@ -68,6 +69,7 @@ export const CalendarView: React.FC = () => {
 
   return (
     <div className="flex flex-col gap-5">
+      <Reveal duration={0.85} distance={20}>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="font-display font-semibold text-xl">Trading Calendar</h1>
@@ -105,10 +107,12 @@ export const CalendarView: React.FC = () => {
           </button>
         </div>
       </div>
+      </Reveal>
 
       {/* Month Strip */}
-      <div className="grid grid-cols-3 gap-3">
-        <div className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4">
+      <RevealGroup className="grid grid-cols-3 gap-3" stagger={0.09}>
+        <RevealItem>
+        <div className="h-full rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4">
           <div className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Month Net P&amp;L
           </div>
@@ -120,7 +124,9 @@ export const CalendarView: React.FC = () => {
             {formatCurrency(monthTotals.pnl, sym, true)}
           </div>
         </div>
-        <div className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4">
+        </RevealItem>
+        <RevealItem>
+        <div className="h-full rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4">
           <div className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Green Days
           </div>
@@ -128,7 +134,9 @@ export const CalendarView: React.FC = () => {
             {monthTotals.greenDays}
           </div>
         </div>
-        <div className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4">
+        </RevealItem>
+        <RevealItem>
+        <div className="h-full rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4">
           <div className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Red Days
           </div>
@@ -136,11 +144,13 @@ export const CalendarView: React.FC = () => {
             {monthTotals.redDays}
           </div>
         </div>
-      </div>
+        </RevealItem>
+      </RevealGroup>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Grid */}
-        <section className="lg:col-span-8 rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4">
+        <Reveal className="lg:col-span-8 flex" duration={1.0} distance={26}>
+        <section className="w-full rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4">
           <div className="grid grid-cols-7 gap-1.5 mb-2">
             {WEEKDAYS.map((w) => (
               <div
@@ -203,9 +213,11 @@ export const CalendarView: React.FC = () => {
             })}
           </div>
         </section>
+        </Reveal>
 
         {/* Selected Day Breakdown */}
-        <section className="lg:col-span-4 rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4">
+        <Reveal className="lg:col-span-4 flex" delay={0.14} duration={1.0} distance={26}>
+        <section className="w-full rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4">
           <div className="flex items-center justify-between">
             <div>
               <div className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -261,6 +273,7 @@ export const CalendarView: React.FC = () => {
             ))}
           </div>
         </section>
+        </Reveal>
       </div>
     </div>
   );

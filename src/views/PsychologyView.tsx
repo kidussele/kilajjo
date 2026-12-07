@@ -1,6 +1,7 @@
 import React from 'react';
 import { Brain, ListChecks, Check, AlertTriangle, Plus } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { Reveal, RevealGroup, RevealItem } from '../components/ScrollReveal';
 
 export const PsychologyView: React.FC<{ checklistMode?: boolean }> = ({
   checklistMode = false,
@@ -21,6 +22,7 @@ export const PsychologyView: React.FC<{ checklistMode?: boolean }> = ({
   if (checklistMode) {
     return (
       <div className="flex flex-col gap-5 max-w-3xl">
+        <Reveal duration={0.85} distance={20}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h1 className="font-display font-semibold text-xl">Pre-Trade Execution Checklist</h1>
@@ -38,7 +40,9 @@ export const PsychologyView: React.FC<{ checklistMode?: boolean }> = ({
             {checkedCount} / {totalChecklist} Verified ({readyPct}%)
           </span>
         </div>
+        </Reveal>
 
+        <Reveal delay={0.1} duration={1.0} distance={26}>
         <section className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-3">
           <div className="w-full h-2 rounded-full bg-light-surface-container dark:bg-dark-surface-container-low overflow-hidden mb-1">
             <div
@@ -96,12 +100,14 @@ export const PsychologyView: React.FC<{ checklistMode?: boolean }> = ({
             </button>
           </div>
         </section>
+        </Reveal>
       </div>
     );
   }
 
   return (
     <div className="flex flex-col gap-5">
+      <Reveal duration={0.85} distance={20}>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="font-display font-semibold text-xl">Trading Psychology &amp; Discipline</h1>
@@ -118,10 +124,12 @@ export const PsychologyView: React.FC<{ checklistMode?: boolean }> = ({
           <span>Open Pre-Trade Checklist ({checkedCount}/{totalChecklist})</span>
         </button>
       </div>
+      </Reveal>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Discipline Index & Emotional State Matrix */}
-        <article className="lg:col-span-5 rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4">
+        <Reveal className="lg:col-span-5 flex" duration={0.95} distance={26}>
+        <article className="w-full rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Brain className="w-5 h-5 text-emerald-accent" />
@@ -155,9 +163,10 @@ export const PsychologyView: React.FC<{ checklistMode?: boolean }> = ({
             ))}
           </div>
         </article>
+        </Reveal>
 
         {/* Post-Trade Self Audit + Costly Mistakes */}
-        <div className="lg:col-span-7 flex flex-col gap-5">
+        <Reveal className="lg:col-span-7 flex flex-col gap-5" delay={0.14} duration={1.0} distance={26}>
           <section className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-3">
             <h2 className="font-display font-semibold text-base">Post-Trade Self Audit (Today)</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -211,7 +220,7 @@ export const PsychologyView: React.FC<{ checklistMode?: boolean }> = ({
               ))}
             </div>
           </section>
-        </div>
+        </Reveal>
       </div>
     </div>
   );

@@ -2,6 +2,7 @@ import React from 'react';
 import { RefreshCw, CheckCircle2, Server } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { formatCurrency, formatPips, formatPrice, formatR } from '../utils/format';
+import { Reveal } from '../components/ScrollReveal';
 
 export const Mt5SyncView: React.FC = () => {
   const { state, activeAccount, approveMt5Trades, setActiveView } = useApp();
@@ -9,6 +10,7 @@ export const Mt5SyncView: React.FC = () => {
 
   return (
     <div className="flex flex-col gap-5 max-w-4xl">
+      <Reveal duration={0.85} distance={20}>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="font-display font-semibold text-xl">MT5 Auto-Sync Bridge</h1>
@@ -22,8 +24,10 @@ export const Mt5SyncView: React.FC = () => {
           <span>EA Connected · #519042</span>
         </span>
       </div>
+      </Reveal>
 
       {/* Bridge Status Card */}
+      <Reveal delay={0.08} duration={0.95} distance={24}>
       <section className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
           <div className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -46,8 +50,10 @@ export const Mt5SyncView: React.FC = () => {
           </div>
         </div>
       </section>
+      </Reveal>
 
       {/* Pending Tickets */}
+      <Reveal delay={0.16} duration={1.0} distance={26}>
       <section className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
         <div className="px-5 py-4 border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
@@ -118,6 +124,7 @@ export const Mt5SyncView: React.FC = () => {
           </div>
         )}
       </section>
+      </Reveal>
     </div>
   );
 };

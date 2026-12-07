@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowLeft, Calculator } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { formatCurrency } from '../utils/format';
+import { Reveal } from '../components/ScrollReveal';
 
 const PAIR_CONFIG: Record<string, { pipValuePerLot: number; defaultSl: number; label: string }> = {
   'EUR/USD': { pipValuePerLot: 10.0, defaultSl: 18, label: 'EUR/USD · Major' },
@@ -33,6 +34,7 @@ export const CalculatorView: React.FC = () => {
 
   return (
     <div className="flex flex-col gap-5 max-w-4xl">
+      <Reveal duration={0.85} distance={20}>
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <button
@@ -51,10 +53,12 @@ export const CalculatorView: React.FC = () => {
           </div>
         </div>
       </div>
+      </Reveal>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Inputs */}
-        <section className="lg:col-span-7 rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4">
+        <Reveal className="lg:col-span-7 flex" duration={1.0} distance={26}>
+        <section className="w-full rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4">
           <div className="flex items-center gap-2">
             <Calculator className="w-5 h-5 text-emerald-accent" />
             <h2 className="font-display font-semibold text-base">Trade Parameters</h2>
@@ -150,9 +154,11 @@ export const CalculatorView: React.FC = () => {
             </label>
           </div>
         </section>
+        </Reveal>
 
         {/* Result Output */}
-        <section className="lg:col-span-5 rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col justify-between gap-4">
+        <Reveal className="lg:col-span-5 flex" delay={0.14} duration={1.0} distance={26}>
+        <section className="w-full rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col justify-between gap-4">
           <div className="flex flex-col gap-4">
             <div>
               <span className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -195,6 +201,7 @@ export const CalculatorView: React.FC = () => {
             Log Trade with Position
           </button>
         </section>
+        </Reveal>
       </div>
     </div>
   );

@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { formatCurrency, formatPips, formatPrice, formatR } from '../utils/format';
+import { Reveal } from '../components/ScrollReveal';
 
 type OutcomeFilter = 'all' | 'win' | 'loss' | 'be';
 type SortMode = 'newest' | 'pnl-desc' | 'r-desc' | 'pips-desc';
@@ -86,6 +87,7 @@ export const JournalView: React.FC = () => {
   return (
     <div className="flex flex-col gap-4">
       {/* Header Controls */}
+      <Reveal duration={0.85} distance={20}>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="font-display font-semibold text-xl">Trade Journal</h1>
@@ -127,6 +129,7 @@ export const JournalView: React.FC = () => {
           </button>
         </div>
       </div>
+      </Reveal>
 
       {/* Expandable Field Customizer */}
       {showColumns && (
@@ -258,6 +261,7 @@ export const JournalView: React.FC = () => {
       )}
 
       {/* Search, Sort & Outcome Segmented Bar */}
+      <Reveal delay={0.08} duration={0.9} distance={22}>
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="flex items-center gap-2 flex-1">
           <div className="relative flex-1 max-w-md">
@@ -320,8 +324,10 @@ export const JournalView: React.FC = () => {
           ))}
         </div>
       </div>
+      </Reveal>
 
       {/* Summary Strip */}
+      <Reveal delay={0.14} duration={0.9} distance={20}>
       <div className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant px-4 py-2.5 flex items-center justify-between text-xs">
         <span className="text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono">
           Showing {paged.length ? (safePage - 1) * pageSize + 1 : 0}–
@@ -335,8 +341,10 @@ export const JournalView: React.FC = () => {
           Net {formatCurrency(netFilteredPnl, sym, true)}
         </span>
       </div>
+      </Reveal>
 
       {/* Empty State */}
+      <Reveal delay={0.18} duration={1.0} distance={26}>
       {!paged.length ? (
         <div className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-10 text-center flex flex-col items-center gap-3">
           <p className="font-display font-semibold text-base">No matching trades</p>
@@ -519,8 +527,10 @@ export const JournalView: React.FC = () => {
           </div>
         </>
       )}
+      </Reveal>
 
       {/* Pagination */}
+      <Reveal delay={0.1} duration={0.85} distance={18}>
       <div className="flex items-center justify-between pt-1">
         <button
           type="button"
@@ -544,6 +554,7 @@ export const JournalView: React.FC = () => {
           <ChevronRight className="w-4 h-4" />
         </button>
       </div>
+      </Reveal>
     </div>
   );
 };

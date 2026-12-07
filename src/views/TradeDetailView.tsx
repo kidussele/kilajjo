@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowLeft, Pencil } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { formatCurrency, formatPips, formatPrice, formatR } from '../utils/format';
+import { Reveal } from '../components/ScrollReveal';
 
 export const TradeDetailView: React.FC = () => {
   const {
@@ -74,6 +75,7 @@ export const TradeDetailView: React.FC = () => {
       </div>
 
       {/* Outcome Hero */}
+      <Reveal duration={0.95} distance={24}>
       <section className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div className="flex items-center gap-2">
@@ -104,8 +106,10 @@ export const TradeDetailView: React.FC = () => {
           </span>
         </div>
       </section>
+      </Reveal>
 
       {/* Execution Matrix */}
+      <Reveal delay={0.1} duration={1.0} distance={26}>
       <section className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div>
           <div className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -168,8 +172,10 @@ export const TradeDetailView: React.FC = () => {
           <p className="font-semibold text-sm mt-0.5">{trade.session}</p>
         </div>
       </section>
+      </Reveal>
 
       {/* ICT Strategy & Psychology */}
+      <Reveal delay={0.18} duration={1.05} distance={28}>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <section className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-3">
           <h2 className="font-display font-semibold text-base">ICT Strategy &amp; Confluences</h2>
@@ -203,6 +209,7 @@ export const TradeDetailView: React.FC = () => {
           </p>
         </section>
       </div>
+      </Reveal>
     </div>
   );
 };

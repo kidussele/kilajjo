@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Shield, RotateCcw, Sun, Moon } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { Avatar } from '../components/Avatar';
+import { Reveal } from '../components/ScrollReveal';
 
 export const SettingsView: React.FC = () => {
   const { state, toggleTheme, updateSettings, resetDemoWorkspace } = useApp();
@@ -23,14 +24,17 @@ export const SettingsView: React.FC = () => {
 
   return (
     <div className="flex flex-col gap-5 max-w-3xl">
+      <Reveal duration={0.85} distance={20}>
       <div>
         <h1 className="font-display font-semibold text-xl">Profile &amp; Settings</h1>
         <p className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5">
           Desk preferences, risk defaults, and workspace appearance
         </p>
       </div>
+      </Reveal>
 
       {/* Profile Header */}
+      <Reveal delay={0.08} duration={0.95} distance={24}>
       <section className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <Avatar name={state.settings.name} size="lg" />
@@ -50,8 +54,10 @@ export const SettingsView: React.FC = () => {
           <span>{state.theme === 'dark' ? 'Dark Mode' : 'Light Mode'}</span>
         </button>
       </section>
+      </Reveal>
 
       {/* Trader Preferences Form */}
+      <Reveal delay={0.14} duration={1.0} distance={26}>
       <form
         onSubmit={handleSave}
         className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4"
@@ -125,8 +131,10 @@ export const SettingsView: React.FC = () => {
           </button>
         </div>
       </form>
+      </Reveal>
 
       {/* Workspace Reset */}
+      <Reveal delay={0.2} duration={1.0} distance={26}>
       <section className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex items-center justify-between gap-4">
         <div>
           <h3 className="font-display font-semibold text-sm">Reset Workspace Ledger</h3>
@@ -143,6 +151,7 @@ export const SettingsView: React.FC = () => {
           <span>Reset Data</span>
         </button>
       </section>
+      </Reveal>
     </div>
   );
 };

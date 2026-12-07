@@ -1,6 +1,7 @@
 import React from 'react';
 import { Bell, Award, AlertTriangle, Clock, CheckCheck } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { Reveal } from '../components/ScrollReveal';
 
 export const NotificationsView: React.FC = () => {
   const { state, markNotificationRead, clearNotifications } = useApp();
@@ -13,6 +14,7 @@ export const NotificationsView: React.FC = () => {
 
   return (
     <div className="flex flex-col gap-5 max-w-3xl">
+      <Reveal duration={0.85} distance={20}>
       <div className="flex items-center justify-between gap-3">
         <div>
           <h1 className="font-display font-semibold text-xl">Notifications</h1>
@@ -32,7 +34,9 @@ export const NotificationsView: React.FC = () => {
           </button>
         )}
       </div>
+      </Reveal>
 
+      <Reveal delay={0.12} duration={1.0} distance={26}>
       {state.notifications.length === 0 ? (
         <div className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-10 text-center flex flex-col items-center gap-2">
           <Bell className="w-8 h-8 text-light-on-surface-variant dark:text-dark-on-surface-variant opacity-50" />
@@ -69,6 +73,7 @@ export const NotificationsView: React.FC = () => {
           ))}
         </div>
       )}
+      </Reveal>
     </div>
   );
 };

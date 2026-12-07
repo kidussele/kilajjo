@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { History, Plus, ArrowLeft, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { TradeSide } from '../types';
+import { Reveal, RevealGroup, RevealItem } from '../components/ScrollReveal';
 
 export const BacktestingView: React.FC<{ detailMode?: boolean }> = ({ detailMode = false }) => {
   const {
@@ -88,6 +89,7 @@ export const BacktestingView: React.FC<{ detailMode?: boolean }> = ({ detailMode
         </div>
 
         {/* Project Summary + Sim vs Live */}
+        <Reveal duration={0.95} distance={24}>
         <section className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
@@ -136,8 +138,10 @@ export const BacktestingView: React.FC<{ detailMode?: boolean }> = ({ detailMode
             </div>
           </div>
         </section>
+        </Reveal>
 
         {/* Logged Setups Table */}
+        <Reveal delay={0.14} duration={1.0} distance={26}>
         <section className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
           <div className="px-5 py-3.5 border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
             <h2 className="font-display font-semibold text-base">Simulated Setups</h2>
@@ -176,6 +180,7 @@ export const BacktestingView: React.FC<{ detailMode?: boolean }> = ({ detailMode
             ))}
           </div>
         </section>
+        </Reveal>
 
         {showAddSetup && (
           <div
@@ -273,6 +278,7 @@ export const BacktestingView: React.FC<{ detailMode?: boolean }> = ({ detailMode
 
   return (
     <div className="flex flex-col gap-5">
+      <Reveal duration={0.85} distance={20}>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="font-display font-semibold text-xl">Backtesting Lab</h1>
@@ -289,14 +295,15 @@ export const BacktestingView: React.FC<{ detailMode?: boolean }> = ({ detailMode
           <span>New Project</span>
         </button>
       </div>
+      </Reveal>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <RevealGroup className="grid grid-cols-1 md:grid-cols-2 gap-4" stagger={0.12}>
         {state.backtests.map((proj) => (
+          <RevealItem key={proj.id} className="flex">
           <button
-            key={proj.id}
             type="button"
             onClick={() => openBacktestDetail(proj.id)}
-            className="text-left rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4 hover:border-blue-accent/60 transition-colors"
+            className="w-full text-left rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4 hover:border-blue-accent/60 transition-colors"
           >
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-2.5">
@@ -332,8 +339,9 @@ export const BacktestingView: React.FC<{ detailMode?: boolean }> = ({ detailMode
               </div>
             </div>
           </button>
+          </RevealItem>
         ))}
-      </div>
+      </RevealGroup>
 
       {showNewProject && (
         <div

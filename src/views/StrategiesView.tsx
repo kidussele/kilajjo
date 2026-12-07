@@ -3,6 +3,7 @@ import { CandlestickChart, Plus, ArrowLeft, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { ICT_CONFLUENCES } from '../data/seedData';
 import { formatCurrency } from '../utils/format';
+import { Reveal, RevealGroup, RevealItem } from '../components/ScrollReveal';
 
 export const StrategiesView: React.FC<{ detailMode?: boolean }> = ({ detailMode = false }) => {
   const {
@@ -63,6 +64,7 @@ export const StrategiesView: React.FC<{ detailMode?: boolean }> = ({ detailMode 
           </span>
         </div>
 
+        <Reveal duration={0.95} distance={24}>
         <section className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
@@ -107,7 +109,9 @@ export const StrategiesView: React.FC<{ detailMode?: boolean }> = ({ detailMode 
             </div>
           </div>
         </section>
+        </Reveal>
 
+        <Reveal delay={0.14} duration={1.0} distance={26}>
         <section className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-3">
           <h2 className="font-display font-semibold text-base">Entry Criteria &amp; ICT Confluences</h2>
           <div className="flex flex-wrap gap-1.5">
@@ -124,6 +128,7 @@ export const StrategiesView: React.FC<{ detailMode?: boolean }> = ({ detailMode 
             {selected.requiredRules}
           </p>
         </section>
+        </Reveal>
       </div>
     );
   }
@@ -135,6 +140,7 @@ export const StrategiesView: React.FC<{ detailMode?: boolean }> = ({ detailMode 
 
   return (
     <div className="flex flex-col gap-5">
+      <Reveal duration={0.85} distance={20}>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="font-display font-semibold text-xl">ICT Playbook &amp; Strategies</h1>
@@ -151,8 +157,10 @@ export const StrategiesView: React.FC<{ detailMode?: boolean }> = ({ detailMode 
           <span>New Strategy</span>
         </button>
       </div>
+      </Reveal>
 
       {/* Confluence Filter Strip */}
+      <Reveal delay={0.08} duration={0.9} distance={18}>
       <div className="flex flex-wrap gap-1.5">
         {['ALL', ...ICT_CONFLUENCES].map((tag) => (
           <button
@@ -169,14 +177,15 @@ export const StrategiesView: React.FC<{ detailMode?: boolean }> = ({ detailMode 
           </button>
         ))}
       </div>
+      </Reveal>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+      <RevealGroup className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4" stagger={0.11}>
         {filtered.map((s) => (
+          <RevealItem key={s.id} className="flex">
           <button
-            key={s.id}
             type="button"
             onClick={() => openStrategyDetail(s.id)}
-            className="text-left rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4 hover:border-emerald-accent/60 transition-colors"
+            className="w-full text-left rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4 hover:border-emerald-accent/60 transition-colors"
           >
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-2">
@@ -227,8 +236,9 @@ export const StrategiesView: React.FC<{ detailMode?: boolean }> = ({ detailMode 
               ))}
             </div>
           </button>
+          </RevealItem>
         ))}
-      </div>
+      </RevealGroup>
 
       {showAdd && (
         <div

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Award, Plus, ArrowLeft, CheckCircle2, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { formatCurrency } from '../utils/format';
+import { Reveal, RevealGroup, RevealItem } from '../components/ScrollReveal';
 
 export const PropFirmsView: React.FC<{ detailMode?: boolean }> = ({ detailMode = false }) => {
   const {
@@ -72,6 +73,7 @@ export const PropFirmsView: React.FC<{ detailMode?: boolean }> = ({ detailMode =
           </span>
         </div>
 
+        <Reveal duration={0.95} distance={24}>
         <section className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
@@ -129,7 +131,9 @@ export const PropFirmsView: React.FC<{ detailMode?: boolean }> = ({ detailMode =
             </div>
           </div>
         </section>
+        </Reveal>
 
+        <Reveal delay={0.14} duration={1.0} distance={26}>
         <section className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-3">
           <h2 className="font-display font-semibold text-base">Firm Ruleset Compliance</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
@@ -151,6 +155,7 @@ export const PropFirmsView: React.FC<{ detailMode?: boolean }> = ({ detailMode =
             ))}
           </div>
         </section>
+        </Reveal>
       </div>
     );
   }
@@ -160,6 +165,7 @@ export const PropFirmsView: React.FC<{ detailMode?: boolean }> = ({ detailMode =
 
   return (
     <div className="flex flex-col gap-5">
+      <Reveal duration={0.85} distance={20}>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="font-display font-semibold text-xl">Prop Firm Manager</h1>
@@ -176,10 +182,12 @@ export const PropFirmsView: React.FC<{ detailMode?: boolean }> = ({ detailMode =
           <span>Add Challenge</span>
         </button>
       </div>
+      </Reveal>
 
       {/* Summary KPIs */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4">
+      <RevealGroup className="grid grid-cols-2 lg:grid-cols-4 gap-3" stagger={0.09}>
+        <RevealItem>
+        <div className="h-full rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4">
           <div className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Total Capital Managed
           </div>
@@ -187,7 +195,9 @@ export const PropFirmsView: React.FC<{ detailMode?: boolean }> = ({ detailMode =
             {formatCurrency(totalAllocation)}
           </div>
         </div>
-        <div className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4">
+        </RevealItem>
+        <RevealItem>
+        <div className="h-full rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4">
           <div className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Active Accounts
           </div>
@@ -195,7 +205,9 @@ export const PropFirmsView: React.FC<{ detailMode?: boolean }> = ({ detailMode =
             {state.propChallenges.length}
           </div>
         </div>
-        <div className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4">
+        </RevealItem>
+        <RevealItem>
+        <div className="h-full rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4">
           <div className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Payout Available
           </div>
@@ -203,7 +215,9 @@ export const PropFirmsView: React.FC<{ detailMode?: boolean }> = ({ detailMode =
             {formatCurrency(totalPayoutReady)}
           </div>
         </div>
-        <div className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4">
+        </RevealItem>
+        <RevealItem>
+        <div className="h-full rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4">
           <div className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Evaluation ROI
           </div>
@@ -211,18 +225,19 @@ export const PropFirmsView: React.FC<{ detailMode?: boolean }> = ({ detailMode =
             +255%
           </div>
         </div>
-      </div>
+        </RevealItem>
+      </RevealGroup>
 
       {/* Challenge Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+      <RevealGroup className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4" stagger={0.12}>
         {state.propChallenges.map((c) => {
           const pct = Math.min(100, Math.max(0, (c.currentProfit / c.profitTarget) * 100));
           return (
+            <RevealItem key={c.id} className="flex">
             <button
-              key={c.id}
               type="button"
               onClick={() => openChallengeDetail(c.id)}
-              className="text-left rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4 hover:border-blue-accent/60 transition-colors"
+              className="w-full text-left rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4 hover:border-blue-accent/60 transition-colors"
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
@@ -266,9 +281,10 @@ export const PropFirmsView: React.FC<{ detailMode?: boolean }> = ({ detailMode =
                 <span>DD: {((c.maxLossUsed / c.maxLossLimit) * 100).toFixed(1)}%</span>
               </div>
             </button>
+            </RevealItem>
           );
         })}
-      </div>
+      </RevealGroup>
 
       {/* Add Challenge Modal */}
       {showAdd && (

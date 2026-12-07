@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
+import { Reveal, RevealGroup, RevealItem } from '../components/ScrollReveal';
 
 type PnlMode = 'daily' | 'monthly';
 type BreakdownDim = 'pair' | 'session' | 'strategy' | 'weekday' | 'rmult';
@@ -94,6 +95,7 @@ export const AnalyticsView: React.FC = () => {
   return (
     <div className="flex flex-col gap-5">
       {/* Header Filters */}
+      <Reveal duration={0.85} distance={20}>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="font-display font-semibold text-xl">Performance Analytics</h1>
@@ -132,10 +134,12 @@ export const AnalyticsView: React.FC = () => {
           </select>
         </div>
       </div>
+      </Reveal>
 
       {/* Outcome Distribution + 12 Key Statistics */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <article className="lg:col-span-4 rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col justify-between gap-4">
+        <Reveal className="lg:col-span-4 flex" duration={0.95} distance={26}>
+        <article className="w-full rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col justify-between gap-4">
           <div className="flex items-center justify-between">
             <h2 className="font-display font-semibold text-base">Outcome Distribution</h2>
             <span className="font-mono text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -185,12 +189,13 @@ export const AnalyticsView: React.FC = () => {
             </div>
           )}
         </article>
+        </Reveal>
 
-        <section className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3">
+        <RevealGroup className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3" stagger={0.055}>
           {stats.map((s) => (
+            <RevealItem key={s.label} className="flex">
             <div
-              key={s.label}
-              className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4 flex flex-col justify-between gap-1.5"
+              className="w-full rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-4 flex flex-col justify-between gap-1.5"
             >
               <span className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
                 {s.label}
@@ -199,14 +204,16 @@ export const AnalyticsView: React.FC = () => {
                 {s.value}
               </span>
             </div>
+            </RevealItem>
           ))}
-        </section>
+        </RevealGroup>
       </div>
 
       {/* P&L History + Multi-Dimension Breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* P&L History Bar Chart */}
-        <article className="lg:col-span-6 rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4">
+        <Reveal className="lg:col-span-6 flex" duration={1.0} distance={28}>
+        <article className="w-full rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h2 className="font-display font-semibold text-base">P&amp;L History</h2>
@@ -288,9 +295,11 @@ export const AnalyticsView: React.FC = () => {
             })}
           </svg>
         </article>
+        </Reveal>
 
         {/* Multi-Dimension Edge Breakdown */}
-        <article className="lg:col-span-6 rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4">
+        <Reveal className="lg:col-span-6 flex" delay={0.14} duration={1.0} distance={28}>
+        <article className="w-full rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <h2 className="font-display font-semibold text-base">Edge Breakdown</h2>
             <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-light-surface-container dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-x-auto">
@@ -347,6 +356,7 @@ export const AnalyticsView: React.FC = () => {
             ))}
           </div>
         </article>
+        </Reveal>
       </div>
     </div>
   );
