@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-emerald-accent: #18B981;
+  --color-on-emerald-accent: #002113;
+  --color-emerald-soft: #0F382B;
+  --color-on-emerald-soft: #71FBBD;
+
+  --color-blue-accent: #4C8DFF;
+  --color-on-blue-accent: #001A42;
+  --color-blue-soft: #122B54;
+  --color-on-blue-soft: #D8E2FF;
+
+  --color-loss-red: #EF6464;
+  --color-on-loss-red: #410006;
+  --color-loss-soft: #3D161D;
+  --color-on-loss-soft: #FFB3B0;
+
+  --color-warning: #F59E0B;
+  --color-on-warning: #271900;
+  --color-warning-soft: #3A280A;
+  --color-on-warning-soft: #FDE68A;
+
+  --color-light-primary: #006C49;
+  --color-light-secondary: #005AC3;
+  --color-light-surface: #F4F7FB;
+  --color-light-surface-container-low: #FFFFFF;
+  --color-light-surface-container: #EBF0F7;
+  --color-light-surface-container-high: #DFE6F0;
+  --color-light-on-surface: #0B1220;
+  --color-light-on-surface-variant: #475569;
+  --color-light-outline: #CBD5E1;
+  --color-light-outline-variant: #E2E8F0;
+
+  --color-dark-primary: #18B981;
+  --color-dark-secondary: #4C8DFF;
+  --color-dark-surface: #0B1220;
+  --color-dark-surface-container-low: #111C2E;
+  --color-dark-surface-container: #172438;
+  --color-dark-surface-container-high: #1E2E47;
+  --color-dark-on-surface: #F4F7FC;
+  --color-dark-on-surface-variant: #9AA6BA;
+  --color-dark-outline: #25354D;
+  --color-dark-outline-variant: #1B283C;
+
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .num, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(154, 166, 186, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(154, 166, 186, 0.45);
+}
+
+@media print {
+  aside, header, nav, canvas, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0B1220 !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+}

@@ -1,0 +1,1499 @@
+<!-- Edit Trade -->
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Trade — KILAJO</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-accent': '#18B981',
+        'on-emerald-accent': '#002113',
+        'emerald-soft': '#0F382B',
+        'on-emerald-soft': '#71FBBD',
+        'blue-accent': '#4C8DFF',
+        'on-blue-accent': '#001A42',
+        'blue-soft': '#122B54',
+        'on-blue-soft': '#D8E2FF',
+        'loss-red': '#EF6464',
+        'on-loss-red': '#410006',
+        'loss-soft': '#3D161D',
+        'on-loss-soft': '#FFB3B0',
+        'warning': '#F59E0B',
+        'on-warning': '#271900',
+        'warning-soft': '#3A280A',
+        'on-warning-soft': '#FDE68A',
+        'light-primary': '#006C49',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#005AC3',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#F4F7FB',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#EBF0F7',
+        'light-surface-container-high': '#DFE6F0',
+        'light-on-surface': '#0B1220',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#CBD5E1',
+        'light-outline-variant': '#E2E8F0',
+        'dark-primary': '#18B981',
+        'dark-on-primary': '#002113',
+        'dark-secondary': '#4C8DFF',
+        'dark-on-secondary': '#001A42',
+        'dark-surface': '#0B1220',
+        'dark-surface-container-low': '#111C2E',
+        'dark-surface-container': '#172438',
+        'dark-surface-container-high': '#1E2E47',
+        'dark-on-surface': '#F4F7FC',
+        'dark-on-surface-variant': '#9AA6BA',
+        'dark-outline': '#25354D',
+        'dark-outline-variant': '#1B283C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <a href="../trade-details/TradeDetails.html" aria-label="Back to trade details" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Edit #TR-1042</h1>
+      <button type="button" aria-label="Delete trade" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-loss-soft text-on-loss-soft">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>
+      </button>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+      <section class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Execution Parameters</h2>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pair</span>
+            <input type="text" value="EUR/USD" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Lot Size</span>
+            <input type="text" value="2.35" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md tabular-nums">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Entry Price</span>
+            <input type="text" value="1.08420" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md tabular-nums">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Exit Price</span>
+            <input type="text" value="1.08940" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md tabular-nums">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Stop Loss</span>
+            <input type="text" value="1.08200" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md tabular-nums">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Take Profit</span>
+            <input type="text" value="1.08940" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md tabular-nums">
+          </label>
+        </div>
+      </section>
+
+      <section class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Post-Trade Reflection</h2>
+        <textarea rows="4" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm">Executed cleanly at 15:10 UTC after M5 FVG formed. Held full position to 1.08940 liquidity target without moving stop prematurely.</textarea>
+      </section>
+    </main>
+
+    <footer class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant p-gutter-md">
+      <div class="max-w-md mx-auto grid grid-cols-2 gap-gutter-sm">
+        <a href="../trade-details/TradeDetails.html" class="py-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline font-label text-label-lg text-center">Cancel</a>
+        <a href="../trade-details/TradeDetails.html" class="py-gutter-md rounded-md bg-emerald-accent text-on-emerald-accent font-label text-label-lg text-center">Update Trade</a>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>
+
+<!-- Account Management -->
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Management — KILAJO</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-accent': '#18B981',
+        'on-emerald-accent': '#002113',
+        'emerald-soft': '#0F382B',
+        'on-emerald-soft': '#71FBBD',
+        'blue-accent': '#4C8DFF',
+        'on-blue-accent': '#001A42',
+        'blue-soft': '#122B54',
+        'on-blue-soft': '#D8E2FF',
+        'loss-red': '#EF6464',
+        'on-loss-red': '#410006',
+        'loss-soft': '#3D161D',
+        'on-loss-soft': '#FFB3B0',
+        'warning': '#F59E0B',
+        'on-warning': '#271900',
+        'warning-soft': '#3A280A',
+        'on-warning-soft': '#FDE68A',
+        'light-primary': '#006C49',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#005AC3',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#F4F7FB',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#EBF0F7',
+        'light-surface-container-high': '#DFE6F0',
+        'light-on-surface': '#0B1220',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#CBD5E1',
+        'light-outline-variant': '#E2E8F0',
+        'dark-primary': '#18B981',
+        'dark-on-primary': '#002113',
+        'dark-secondary': '#4C8DFF',
+        'dark-on-secondary': '#001A42',
+        'dark-surface': '#0B1220',
+        'dark-surface-container-low': '#111C2E',
+        'dark-surface-container': '#172438',
+        'dark-surface-container-high': '#1E2E47',
+        'dark-on-surface': '#F4F7FC',
+        'dark-on-surface-variant': '#9AA6BA',
+        'dark-outline': '#25354D',
+        'dark-outline-variant': '#1B283C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <a href="../overview-dashboard/OverviewDashboard.html" aria-label="Back" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Trading Accounts</h1>
+      <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-emerald-accent text-on-emerald-accent font-label text-label-sm">Add</button>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-md">
+      <article class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-blue-soft text-on-blue-soft font-label text-label-sm">PROP FIRM</span>
+          <span class="font-mono text-mono-sm text-emerald-accent">Active</span>
+        </div>
+        <div>
+          <h2 class="font-title text-title-md">FTMO $100K · Phase 1</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">USD · MT5 Bridge · #519042</p>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <div><span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Balance</span><p class="font-mono text-mono-md tabular-nums">$107,950.00</p></div>
+          <div><span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Net P&amp;L</span><p class="font-mono text-mono-md text-emerald-accent tabular-nums">+$8,420.50</p></div>
+        </div>
+      </article>
+
+      <article class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-emerald-soft text-on-emerald-soft font-label text-label-sm">LIVE</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Synced 4m ago</span>
+        </div>
+        <div>
+          <h2 class="font-title text-title-md">IC Markets Raw · #88214</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">USD · MT5 · 1:100 Leverage</p>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <div><span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Balance</span><p class="font-mono text-mono-md tabular-nums">$26,037.50</p></div>
+          <div><span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Net P&amp;L</span><p class="font-mono text-mono-md text-emerald-accent tabular-nums">+$1,037.50</p></div>
+        </div>
+      </article>
+
+      <article class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">DEMO</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Manual + CSV</span>
+        </div>
+        <div>
+          <h2 class="font-title text-title-md">Pepperstone ICT Practice</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">EUR · Demo Ledger</p>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <div><span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Balance</span><p class="font-mono text-mono-md tabular-nums">€52,180.00</p></div>
+          <div><span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Net P&amp;L</span><p class="font-mono text-mono-md text-emerald-accent tabular-nums">+€2,180.00</p></div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+
+</body></html>
+
+<!-- Strategy Management -->
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strategy Management — KILAJO</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-accent': '#18B981',
+        'on-emerald-accent': '#002113',
+        'emerald-soft': '#0F382B',
+        'on-emerald-soft': '#71FBBD',
+        'blue-accent': '#4C8DFF',
+        'on-blue-accent': '#001A42',
+        'blue-soft': '#122B54',
+        'on-blue-soft': '#D8E2FF',
+        'loss-red': '#EF6464',
+        'on-loss-red': '#410006',
+        'loss-soft': '#3D161D',
+        'on-loss-soft': '#FFB3B0',
+        'warning': '#F59E0B',
+        'on-warning': '#271900',
+        'warning-soft': '#3A280A',
+        'on-warning-soft': '#FDE68A',
+        'light-primary': '#006C49',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#005AC3',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#F4F7FB',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#EBF0F7',
+        'light-surface-container-high': '#DFE6F0',
+        'light-on-surface': '#0B1220',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#CBD5E1',
+        'light-outline-variant': '#E2E8F0',
+        'dark-primary': '#18B981',
+        'dark-on-primary': '#002113',
+        'dark-secondary': '#4C8DFF',
+        'dark-on-secondary': '#001A42',
+        'dark-surface': '#0B1220',
+        'dark-surface-container-low': '#111C2E',
+        'dark-surface-container': '#172438',
+        'dark-surface-container-high': '#1E2E47',
+        'dark-on-surface': '#F4F7FC',
+        'dark-on-surface-variant': '#9AA6BA',
+        'dark-outline': '#25354D',
+        'dark-outline-variant': '#1B283C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <a href="../overview-dashboard/OverviewDashboard.html" aria-label="Back" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">ICT Strategies</h1>
+      <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-emerald-accent text-on-emerald-accent font-label text-label-sm">New</button>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+      <section class="flex flex-wrap gap-gutter-xs">
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-blue-soft text-on-blue-soft font-label text-label-sm">MSS</span>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-blue-soft text-on-blue-soft font-label text-label-sm">BOS</span>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-blue-soft text-on-blue-soft font-label text-label-sm">FVG</span>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-blue-soft text-on-blue-soft font-label text-label-sm">Order Block</span>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-blue-soft text-on-blue-soft font-label text-label-sm">Breaker Block</span>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-blue-soft text-on-blue-soft font-label text-label-sm">OTE</span>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-blue-soft text-on-blue-soft font-label text-label-sm">Liquidity Sweep</span>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-blue-soft text-on-blue-soft font-label text-label-sm">Silver Bullet</span>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-blue-soft text-on-blue-soft font-label text-label-sm">SMT Divergence</span>
+      </section>
+
+      <section class="flex flex-col gap-gutter-sm">
+        <a href="../strategy-performance/StrategyPerformance.html" class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-md">ICT Silver Bullet</h2>
+            <span class="font-mono text-mono-md text-emerald-accent tabular-nums">+$4,480.00</span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">NY AM · Liquidity Sweep + MSS + M5 FVG</p>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+            <span>22 trades · 72.7% WR</span>
+            <span class="text-blue-accent">2.8R avg · PF 3.10</span>
+          </div>
+        </a>
+
+        <a href="../strategy-performance/StrategyPerformance.html" class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-md">London Sweep + FVG</h2>
+            <span class="font-mono text-mono-md text-emerald-accent tabular-nums">+$2,920.50</span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">LDN · Prev Day High/Low + HTF POI + FVG</p>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+            <span>20 trades · 65.0% WR</span>
+            <span class="text-blue-accent">2.1R avg · PF 2.42</span>
+          </div>
+        </a>
+
+        <a href="../strategy-performance/StrategyPerformance.html" class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-md">OTE + MSS Continuation</h2>
+            <span class="font-mono text-mono-md text-emerald-accent tabular-nums">+$1,360.00</span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">LDN / NY AM · BOS + 62-79% Fib OTE + OB</p>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+            <span>14 trades · 57.1% WR</span>
+            <span class="text-blue-accent">1.6R avg · PF 1.85</span>
+          </div>
+        </a>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>
+
+<!-- Strategy Performance -->
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strategy Performance — KILAJO</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-accent': '#18B981',
+        'on-emerald-accent': '#002113',
+        'emerald-soft': '#0F382B',
+        'on-emerald-soft': '#71FBBD',
+        'blue-accent': '#4C8DFF',
+        'on-blue-accent': '#001A42',
+        'blue-soft': '#122B54',
+        'on-blue-soft': '#D8E2FF',
+        'loss-red': '#EF6464',
+        'on-loss-red': '#410006',
+        'loss-soft': '#3D161D',
+        'on-loss-soft': '#FFB3B0',
+        'warning': '#F59E0B',
+        'on-warning': '#271900',
+        'warning-soft': '#3A280A',
+        'on-warning-soft': '#FDE68A',
+        'light-primary': '#006C49',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#005AC3',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#F4F7FB',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#EBF0F7',
+        'light-surface-container-high': '#DFE6F0',
+        'light-on-surface': '#0B1220',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#CBD5E1',
+        'light-outline-variant': '#E2E8F0',
+        'dark-primary': '#18B981',
+        'dark-on-primary': '#002113',
+        'dark-secondary': '#4C8DFF',
+        'dark-on-secondary': '#001A42',
+        'dark-surface': '#0B1220',
+        'dark-surface-container-low': '#111C2E',
+        'dark-surface-container': '#172438',
+        'dark-surface-container-high': '#1E2E47',
+        'dark-on-surface': '#F4F7FC',
+        'dark-on-surface-variant': '#9AA6BA',
+        'dark-outline': '#25354D',
+        'dark-outline-variant': '#1B283C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <a href="../strategy-management/StrategyManagement.html" aria-label="Back" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">ICT Silver Bullet</h1>
+      <span class="px-gutter-sm py-gutter-xs rounded-full bg-emerald-soft text-on-emerald-soft font-label text-label-sm">ACTIVE</span>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+      <section class="grid grid-cols-2 gap-gutter-sm">
+        <div class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md">
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Net Profit</span>
+          <p class="font-headline text-headline-md text-emerald-accent tabular-nums">+$4,480.00</p>
+        </div>
+        <div class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md">
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Win Rate</span>
+          <p class="font-headline text-headline-md text-emerald-accent tabular-nums">72.7%</p>
+        </div>
+        <div class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md">
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Avg R Multiple</span>
+          <p class="font-headline text-headline-md text-blue-accent tabular-nums">+2.8R</p>
+        </div>
+        <div class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md">
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Profit Factor</span>
+          <p class="font-headline text-headline-md tabular-nums">3.10</p>
+        </div>
+      </section>
+
+      <section class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-md">Best Pair &amp; Session</h2>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div><span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Best Pair</span><p class="font-title text-title-md">EUR/USD (78% WR)</p></div>
+          <div><span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Best Session</span><p class="font-title text-title-md">NY AM (14:00–15:00)</p></div>
+        </div>
+      </section>
+
+      <section class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-md">Required Confluences</h2>
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">1. Liquidity Sweep of Asian/London range · 2. 15m/5m MSS with displacement · 3. Entry on Fair Value Gap.</p>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>
+
+<!-- Risk Calculator -->
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Risk Calculator — KILAJO</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-accent': '#18B981',
+        'on-emerald-accent': '#002113',
+        'emerald-soft': '#0F382B',
+        'on-emerald-soft': '#71FBBD',
+        'blue-accent': '#4C8DFF',
+        'on-blue-accent': '#001A42',
+        'blue-soft': '#122B54',
+        'on-blue-soft': '#D8E2FF',
+        'loss-red': '#EF6464',
+        'on-loss-red': '#410006',
+        'loss-soft': '#3D161D',
+        'on-loss-soft': '#FFB3B0',
+        'warning': '#F59E0B',
+        'on-warning': '#271900',
+        'warning-soft': '#3A280A',
+        'on-warning-soft': '#FDE68A',
+        'light-primary': '#006C49',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#005AC3',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#F4F7FB',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#EBF0F7',
+        'light-surface-container-high': '#DFE6F0',
+        'light-on-surface': '#0B1220',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#CBD5E1',
+        'light-outline-variant': '#E2E8F0',
+        'dark-primary': '#18B981',
+        'dark-on-primary': '#002113',
+        'dark-secondary': '#4C8DFF',
+        'dark-on-secondary': '#001A42',
+        'dark-surface': '#0B1220',
+        'dark-surface-container-low': '#111C2E',
+        'dark-surface-container': '#172438',
+        'dark-surface-container-high': '#1E2E47',
+        'dark-on-surface': '#F4F7FC',
+        'dark-on-surface-variant': '#9AA6BA',
+        'dark-outline': '#25354D',
+        'dark-outline-variant': '#1B283C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <a href="../risk-management-dashboard/RiskManagementDashboard.html" aria-label="Back to Risk Desk" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Position Size Calculator</h1>
+      <span class="w-10"></span>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Recommended Output Card -->
+      <section class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span class="font-title text-title-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Recommended Lot Size</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-blue-soft text-on-blue-soft font-label text-label-sm">USD ACCOUNT</span>
+        </div>
+        <p id="calc-lots" class="font-display text-display-lg-mobile text-emerald-accent tabular-nums" data-design-text-token="display-lg-mobile">2.50 lots</p>
+        <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <div><span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Risk Amount</span><p id="calc-risk-amt" class="font-mono text-mono-md tabular-nums">$500.00</p></div>
+          <div><span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Stop Distance</span><p id="calc-pips" class="font-mono text-mono-md tabular-nums">20.0 pips</p></div>
+          <div><span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pip Value</span><p class="font-mono text-mono-md tabular-nums">$10.00/lot</p></div>
+        </div>
+      </section>
+
+      <!-- Inputs -->
+      <section class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Account Balance ($)</span>
+            <input id="in-bal" type="number" value="100000" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md tabular-nums">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Risk (%)</span>
+            <input id="in-risk" type="number" step="0.1" value="0.5" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md tabular-nums">
+          </label>
+          <label class="flex flex-col gap-gutter-xs col-span-2">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Currency Pair</span>
+            <select id="in-pair" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm">
+              <option value="EUR/USD">EUR/USD ($10.00 / pip per std lot)</option>
+              <option value="GBP/USD">GBP/USD ($10.00 / pip per std lot)</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Entry Price</span>
+            <input id="in-entry" type="number" step="0.0001" value="1.0842" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md tabular-nums">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Stop Loss Price</span>
+            <input id="in-sl" type="number" step="0.0001" value="1.0822" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md tabular-nums">
+          </label>
+        </div>
+      </section>
+
+      <!-- Risk Disclaimer -->
+      <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-xs">
+        Position sizing is an estimate based on standard contract specifications and does not guarantee execution without slippage.
+      </p>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      function recalc() {
+        var bal = parseFloat(document.getElementById('in-bal').value) || 0;
+        var risk = parseFloat(document.getElementById('in-risk').value) || 0;
+        var entry = parseFloat(document.getElementById('in-entry').value) || 0;
+        var sl = parseFloat(document.getElementById('in-sl').value) || 0;
+        var riskAmt = bal * (risk / 100);
+        var pips = Math.max(1, Math.abs(entry - sl) * 10000);
+        var lots = riskAmt / (pips * 10);
+        document.getElementById('calc-risk-amt').textContent = '$' + riskAmt.toFixed(2);
+        document.getElementById('calc-pips').textContent = pips.toFixed(1) + ' pips';
+        document.getElementById('calc-lots').textContent = lots.toFixed(2) + ' lots';
+      }
+      ['in-bal', 'in-risk', 'in-entry', 'in-sl'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', recalc);
+      });
+    })();
+  </script>
+
+
+</body></html>
+
+<!-- Risk Management Dashboard -->
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Risk Management Dashboard — KILAJO</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-accent': '#18B981',
+        'on-emerald-accent': '#002113',
+        'emerald-soft': '#0F382B',
+        'on-emerald-soft': '#71FBBD',
+        'blue-accent': '#4C8DFF',
+        'on-blue-accent': '#001A42',
+        'blue-soft': '#122B54',
+        'on-blue-soft': '#D8E2FF',
+        'loss-red': '#EF6464',
+        'on-loss-red': '#410006',
+        'loss-soft': '#3D161D',
+        'on-loss-soft': '#FFB3B0',
+        'warning': '#F59E0B',
+        'on-warning': '#271900',
+        'warning-soft': '#3A280A',
+        'on-warning-soft': '#FDE68A',
+        'light-primary': '#006C49',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#005AC3',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#F4F7FB',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#EBF0F7',
+        'light-surface-container-high': '#DFE6F0',
+        'light-on-surface': '#0B1220',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#CBD5E1',
+        'light-outline-variant': '#E2E8F0',
+        'dark-primary': '#18B981',
+        'dark-on-primary': '#002113',
+        'dark-secondary': '#4C8DFF',
+        'dark-on-secondary': '#001A42',
+        'dark-surface': '#0B1220',
+        'dark-surface-container-low': '#111C2E',
+        'dark-surface-container': '#172438',
+        'dark-surface-container-high': '#1E2E47',
+        'dark-on-surface': '#F4F7FC',
+        'dark-on-surface-variant': '#9AA6BA',
+        'dark-outline': '#25354D',
+        'dark-outline-variant': '#1B283C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- App Header (Shell Parity) -->
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-9 h-9 rounded-full overflow-hidden border border-light-outline dark:border-dark-outline shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCx2qEyyHJyD2MptySxEaFWGhTJhgLNcRJL1LuBRWWepNsbW9Gmelf8A2YMiWiOXogc0iBBFJOwaJY3jFjmrQ7tMa8gs8Cf2TTUb5V2Sd_yqgNnWuRpl1RBynSRAVX9r4ABwpaHljRM8f8nGfQlBTghS-_DN9tHSlnS-_t1skVbdAAE_r4FkxUaUDK7aJaPE6jV6lhdZTtvI8_P4FW24WjRTrwhwUlsqZEOnY1j-WgDph0RUlNbqg" alt="Marcus Vance" class="w-full h-full object-cover">
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Good evening, Marcus</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">KILAJO · Dec 01, 2026</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button id="theme-toggle-btn" type="button" aria-label="Toggle color theme" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <span id="theme-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">light_mode</span>
+          </button>
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 inline-block w-2 h-2 rounded-full bg-emerald-accent"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <button type="button" class="flex-1 flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-blue-soft text-on-blue-soft font-label text-label-sm shrink-0">PROP FIRM</span>
+            <span class="font-title text-title-sm truncate">FTMO $100K · Phase 1</span>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">expand_more</span>
+        </button>
+        <a href="../add-new-trade/AddNewTrade.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-emerald-accent text-on-emerald-accent font-label text-label-lg shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span>Trade</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between">
+        <h1 class="font-headline text-headline-md" data-design-text-token="headline-md">Risk Desk</h1>
+        <a href="../risk-calculator/RiskCalculator.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-blue-soft text-on-blue-soft font-label text-label-sm">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calculate</span>
+          <span>Lot Calculator</span>
+        </a>
+      </div>
+
+      <!-- Daily & Overall Drawdown Guardrails -->
+      <section class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md">Drawdown Guardrails</h2>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-emerald-soft text-on-emerald-soft font-label text-label-sm">WITHIN LIMITS</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Daily Loss Used ($5,000 limit)</span>
+            <span class="font-mono text-mono-sm text-emerald-accent tabular-nums">$340 / $5,000 (6.8%)</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low overflow-hidden">
+            <div class="h-full w-[6.8%] rounded-full bg-emerald-accent"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Max Overall Drawdown ($10,000 limit)</span>
+            <span class="font-mono text-mono-sm text-blue-accent tabular-nums">$2,450 / $10,000 (24.5%)</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low overflow-hidden">
+            <div class="h-full w-[24.5%] rounded-full bg-blue-accent"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Exposure & Limits -->
+      <section class="grid grid-cols-2 gap-gutter-sm">
+        <div class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md">
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Remaining Daily Risk</span>
+          <p class="font-headline text-headline-md text-emerald-accent tabular-nums">$4,660</p>
+        </div>
+        <div class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md">
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Current Exposure</span>
+          <p class="font-headline text-headline-md tabular-nums">0.50%</p>
+        </div>
+        <div class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md">
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Trades Today</span>
+          <p class="font-headline text-headline-md tabular-nums">2 / 3 max</p>
+        </div>
+        <div class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md">
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Risk Utilization</span>
+          <p class="font-headline text-headline-md text-blue-accent tabular-nums">12%</p>
+        </div>
+      </section>
+
+      <!-- Configured Risk Rules -->
+      <section class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-md">Account Risk Rules</h2>
+        <div class="flex justify-between py-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant"><span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Max Risk Per Trade</span><span class="font-mono text-mono-sm tabular-nums">0.50% ($500)</span></div>
+        <div class="flex justify-between py-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant"><span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Daily Profit Target</span><span class="font-mono text-mono-sm tabular-nums">+2.00% ($2,000)</span></div>
+        <div class="flex justify-between py-gutter-xs"><span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Max Open Positions</span><span class="font-mono text-mono-sm tabular-nums">2 concurrent</span></div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar (Shell Parity — Risk Active) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-md mx-auto grid grid-cols-5 items-center h-16 px-gutter-xs">
+        <a href="../overview-dashboard/OverviewDashboard.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">dashboard</span>
+          <span class="font-label text-label-sm">Overview</span>
+        </a>
+        <a href="../trade-journal/TradeJournal.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">book_2</span>
+          <span class="font-label text-label-sm">Journal</span>
+        </a>
+        <a href="../performance-analytics/PerformanceAnalytics.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">monitoring</span>
+          <span class="font-label text-label-sm">Analytics</span>
+        </a>
+        <a href="#risk" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs text-emerald-accent">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shield</span>
+          <span class="font-label text-label-sm">Risk</span>
+        </a>
+        <button type="button" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          <span class="font-label text-label-sm">More</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+
+</body></html>
+
+<!-- Prop Firm Accounts -->
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prop Firm Accounts — KILAJO</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-accent': '#18B981',
+        'on-emerald-accent': '#002113',
+        'emerald-soft': '#0F382B',
+        'on-emerald-soft': '#71FBBD',
+        'blue-accent': '#4C8DFF',
+        'on-blue-accent': '#001A42',
+        'blue-soft': '#122B54',
+        'on-blue-soft': '#D8E2FF',
+        'loss-red': '#EF6464',
+        'on-loss-red': '#410006',
+        'loss-soft': '#3D161D',
+        'on-loss-soft': '#FFB3B0',
+        'warning': '#F59E0B',
+        'on-warning': '#271900',
+        'warning-soft': '#3A280A',
+        'on-warning-soft': '#FDE68A',
+        'light-primary': '#006C49',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#005AC3',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#F4F7FB',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#EBF0F7',
+        'light-surface-container-high': '#DFE6F0',
+        'light-on-surface': '#0B1220',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#CBD5E1',
+        'light-outline-variant': '#E2E8F0',
+        'dark-primary': '#18B981',
+        'dark-on-primary': '#002113',
+        'dark-secondary': '#4C8DFF',
+        'dark-on-secondary': '#001A42',
+        'dark-surface': '#0B1220',
+        'dark-surface-container-low': '#111C2E',
+        'dark-surface-container': '#172438',
+        'dark-surface-container-high': '#1E2E47',
+        'dark-on-surface': '#F4F7FC',
+        'dark-on-surface-variant': '#9AA6BA',
+        'dark-outline': '#25354D',
+        'dark-outline-variant': '#1B283C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <a href="../overview-dashboard/OverviewDashboard.html" aria-label="Back" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Prop Firm Manager</h1>
+      <button type="button" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-md bg-emerald-accent text-on-emerald-accent font-label text-label-sm">Add</button>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-md">
+      <a href="../prop-firm-challenge-details/PropFirmChallengeDetails.html" class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+        <div class="flex items-center justify-between">
+          <span class="font-title text-title-md">FTMO · $100,000</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-blue-soft text-on-blue-soft font-label text-label-sm">PHASE 1</span>
+        </div>
+        <div class="flex justify-between font-mono text-mono-sm tabular-nums">
+          <span>Target: +$8,420 / $10,000</span>
+          <span class="text-emerald-accent">84.2%</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low overflow-hidden">
+          <div class="h-full w-[84.2%] rounded-full bg-emerald-accent"></div>
+        </div>
+        <div class="flex justify-between font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span>Days: 4 / 4 min</span>
+          <span>DD Used: 2.45% / 10%</span>
+        </div>
+      </a>
+
+      <a href="../prop-firm-challenge-details/PropFirmChallengeDetails.html" class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+        <div class="flex items-center justify-between">
+          <span class="font-title text-title-md">Alpha Capital · $50,000</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-emerald-soft text-on-emerald-soft font-label text-label-sm">FUNDED</span>
+        </div>
+        <div class="flex justify-between font-mono text-mono-sm tabular-nums">
+          <span>Balance: $53,120.00</span>
+          <span class="text-emerald-accent">+6.24%</span>
+        </div>
+        <div class="flex justify-between font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span>Payout Ready: $2,496</span>
+          <span>DD Used: 1.10% / 10%</span>
+        </div>
+      </a>
+
+      <a href="../prop-firm-challenge-details/PropFirmChallengeDetails.html" class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+        <div class="flex items-center justify-between">
+          <span class="font-title text-title-md">FundingPips · $25,000</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-soft text-on-warning-soft font-label text-label-sm">PHASE 2</span>
+        </div>
+        <div class="flex justify-between font-mono text-mono-sm tabular-nums">
+          <span>Target: +$610 / $1,250</span>
+          <span class="text-blue-accent">48.8%</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low overflow-hidden">
+          <div class="h-full w-[48.8%] rounded-full bg-blue-accent"></div>
+        </div>
+        <div class="flex justify-between font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span>Days: 2 / 3 min</span>
+          <span>DD Used: 3.80% / 10%</span>
+        </div>
+      </a>
+    </main>
+  </div>
+
+
+</body></html>
+
+<!-- Prop Firm Challenge Details -->
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prop Firm Challenge Details — KILAJO</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-accent': '#18B981',
+        'on-emerald-accent': '#002113',
+        'emerald-soft': '#0F382B',
+        'on-emerald-soft': '#71FBBD',
+        'blue-accent': '#4C8DFF',
+        'on-blue-accent': '#001A42',
+        'blue-soft': '#122B54',
+        'on-blue-soft': '#D8E2FF',
+        'loss-red': '#EF6464',
+        'on-loss-red': '#410006',
+        'loss-soft': '#3D161D',
+        'on-loss-soft': '#FFB3B0',
+        'warning': '#F59E0B',
+        'on-warning': '#271900',
+        'warning-soft': '#3A280A',
+        'on-warning-soft': '#FDE68A',
+        'light-primary': '#006C49',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#005AC3',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#F4F7FB',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#EBF0F7',
+        'light-surface-container-high': '#DFE6F0',
+        'light-on-surface': '#0B1220',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#CBD5E1',
+        'light-outline-variant': '#E2E8F0',
+        'dark-primary': '#18B981',
+        'dark-on-primary': '#002113',
+        'dark-secondary': '#4C8DFF',
+        'dark-on-secondary': '#001A42',
+        'dark-surface': '#0B1220',
+        'dark-surface-container-low': '#111C2E',
+        'dark-surface-container': '#172438',
+        'dark-surface-container-high': '#1E2E47',
+        'dark-on-surface': '#F4F7FC',
+        'dark-on-surface-variant': '#9AA6BA',
+        'dark-outline': '#25354D',
+        'dark-outline-variant': '#1B283C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <a href="../prop-firm-accounts/PropFirmAccounts.html" aria-label="Back" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">FTMO $100K Challenge</h1>
+      <span class="px-gutter-sm py-gutter-xs rounded-full bg-blue-soft text-on-blue-soft font-label text-label-sm">PHASE 1</span>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+      <section class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex justify-between items-baseline">
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Remaining to Target</span>
+          <span class="font-mono text-mono-md text-emerald-accent tabular-nums">$1,579.50</span>
+        </div>
+        <p class="font-display text-display-lg-mobile tabular-nums" data-design-text-token="display-lg-mobile">$108,420.50</p>
+        <div class="w-full h-2.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low overflow-hidden">
+          <div class="h-full w-[84.2%] rounded-full bg-emerald-accent"></div>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <div><span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Phase 1</span><p class="font-mono text-mono-sm text-emerald-accent">84.2%</p></div>
+          <div><span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Phase 2</span><p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Locked</p></div>
+          <div><span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Funded</span><p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pending</p></div>
+        </div>
+      </section>
+
+      <section class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-md">FTMO Ruleset Compliance</h2>
+        <div class="flex justify-between py-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant"><span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Profit Target (10%)</span><span class="font-mono text-mono-sm text-emerald-accent tabular-nums">$8,420.50 / $10,000</span></div>
+        <div class="flex justify-between py-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant"><span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Max Daily Loss (5%)</span><span class="font-mono text-mono-sm tabular-nums">$4,660.00 left</span></div>
+        <div class="flex justify-between py-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant"><span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Max Loss (10%)</span><span class="font-mono text-mono-sm tabular-nums">$7,550.00 left</span></div>
+        <div class="flex justify-between py-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant"><span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Min Trading Days</span><span class="font-mono text-mono-sm text-emerald-accent tabular-nums">4 / 4 Passed</span></div>
+        <div class="flex justify-between py-gutter-xs"><span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Purchase Fee</span><span class="font-mono text-mono-sm tabular-nums">$540.00</span></div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

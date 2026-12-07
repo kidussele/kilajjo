@@ -1,0 +1,6 @@
+{
+  "name": "KILAJO",
+  "description": "Responsive institutional forex trading journal, prop firm tracker, and risk management workspace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
