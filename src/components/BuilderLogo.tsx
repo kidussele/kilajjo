@@ -5,7 +5,7 @@ interface BuilderLogoProps {
 }
 
 export const BuilderLogo: React.FC<BuilderLogoProps> = ({ size = 'md' }) => {
-  const heightClass = size === 'sm' ? 'h-9' : 'h-12';
+  const heightClass = size === 'sm' ? 'h-10' : 'h-14';
 
   return (
     <div className="flex items-center gap-3 group select-none">
@@ -14,7 +14,7 @@ export const BuilderLogo: React.FC<BuilderLogoProps> = ({ size = 'md' }) => {
       </span>
       <div className="relative inline-flex items-center justify-center transition-transform duration-500 ease-out group-hover:scale-[1.04]">
         <img
-          src="/assets/aistudio/image_5d23f11e.png"
+          src="/assets/aistudio/image_4bb1850e.png"
           alt="Kilalidus — Web Developer & Fullstack Developer"
           className={`${heightClass} w-auto object-contain bg-transparent logo-shine-glow`}
         />
