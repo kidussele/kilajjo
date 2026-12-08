@@ -39,7 +39,7 @@ export const HomeView: React.FC = () => {
             href="#top"
             className="font-display font-bold text-lg tracking-tight text-light-on-surface dark:text-dark-on-surface whitespace-nowrap shrink-0"
           >
-            KILAJO
+            KILAJJO
           </a>
 
           <nav
@@ -397,7 +397,7 @@ export const HomeView: React.FC = () => {
               </h2>
               <p className="text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed">
                 Marcus Vance, Senior Prop Desk Trader, eliminated premature NY PM entries after
-                isolating Early Entry Before MSS mistakes inside KILAJO and enforcing a strict
+                isolating Early Entry Before MSS mistakes inside KILAJJO and enforcing a strict
                 0.50% maximum risk rule per setup.
               </p>
             </div>
@@ -487,7 +487,7 @@ export const HomeView: React.FC = () => {
         <div className="max-w-6xl mx-auto px-5 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
           <div className="flex items-center gap-4">
             <span className="font-display font-bold text-sm text-light-on-surface dark:text-dark-on-surface">
-              KILAJO
+              KILAJJO
             </span>
             <span>Institutional Forex Trade Journal · 2026</span>
           </div>
