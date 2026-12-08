@@ -168,7 +168,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             </div>
             <div>
               <div className="font-display font-bold text-base tracking-tight leading-none">
-                KILAJO
+                KILAJJO
               </div>
               <div className="text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5">
                 Institutional Desk
@@ -250,7 +250,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                     {VIEW_TITLES[activeView]}
                   </div>
                   <div className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                    KILAJO · Dec 01, 2026
+                    KILAJJO · Dec 01, 2026
                   </div>
                 </div>
               </div>
