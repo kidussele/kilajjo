@@ -3,6 +3,7 @@ import { ArrowRight, Sun, Moon } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { formatCurrency, formatPips, formatR } from '../utils/format';
 import { Reveal, RevealGroup, RevealItem } from '../components/ScrollReveal';
+import { BuilderLogo } from '../components/BuilderLogo';
 
 export const HomeView: React.FC = () => {
   const {
@@ -39,7 +40,7 @@ export const HomeView: React.FC = () => {
             href="#top"
             className="font-display font-bold text-lg tracking-tight text-light-on-surface dark:text-dark-on-surface whitespace-nowrap shrink-0"
           >
-            KILAJJO
+            KILAJO
           </a>
 
           <nav
@@ -397,7 +398,7 @@ export const HomeView: React.FC = () => {
               </h2>
               <p className="text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed">
                 Marcus Vance, Senior Prop Desk Trader, eliminated premature NY PM entries after
-                isolating Early Entry Before MSS mistakes inside KILAJJO and enforcing a strict
+                isolating Early Entry Before MSS mistakes inside KILAJO and enforcing a strict
                 0.50% maximum risk rule per setup.
               </p>
             </div>
@@ -482,47 +483,57 @@ export const HomeView: React.FC = () => {
         </section>
       </main>
 
-      {/* Quiet Footer */}
-      <footer className="border-t border-light-outline-variant/80 dark:border-dark-outline-variant/80 bg-light-surface/82 dark:bg-dark-surface/80">
-        <div className="max-w-6xl mx-auto px-5 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
-          <div className="flex items-center gap-4">
-            <span className="font-display font-bold text-sm text-light-on-surface dark:text-dark-on-surface">
-              KILAJJO
-            </span>
-            <span>Institutional Forex Trade Journal · 2026</span>
+      {/* Footer with Builder Attribution */}
+      <footer className="border-t border-light-outline-variant/80 dark:border-dark-outline-variant/80 bg-light-surface/84 dark:bg-dark-surface/82">
+        <div className="max-w-6xl mx-auto px-5 lg:px-8 py-7 flex flex-col gap-6">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-5 text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <div className="flex flex-wrap items-center gap-4">
+              <span className="font-display font-bold text-sm text-light-on-surface dark:text-dark-on-surface">
+                KILAJO
+              </span>
+              <span>Institutional Forex Trade Journal · 2026</span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-5">
+              <button
+                type="button"
+                onClick={() => enterWorkspace('overview')}
+                className="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors"
+              >
+                Overview
+              </button>
+              <button
+                type="button"
+                onClick={() => enterWorkspace('journal')}
+                className="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors"
+              >
+                Journal
+              </button>
+              <button
+                type="button"
+                onClick={() => enterWorkspace('prop-firms')}
+                className="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors"
+              >
+                Prop Firms
+              </button>
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label="Toggle color theme"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-light-outline-variant dark:border-dark-outline-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors"
+              >
+                {state.theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+                <span>{state.theme === 'dark' ? 'Dark' : 'Light'}</span>
+              </button>
+            </div>
           </div>
 
-          <div className="flex items-center gap-5">
-            <button
-              type="button"
-              onClick={() => enterWorkspace('overview')}
-              className="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors"
-            >
-              Overview
-            </button>
-            <button
-              type="button"
-              onClick={() => enterWorkspace('journal')}
-              className="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors"
-            >
-              Journal
-            </button>
-            <button
-              type="button"
-              onClick={() => enterWorkspace('prop-firms')}
-              className="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors"
-            >
-              Prop Firms
-            </button>
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label="Toggle color theme"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-light-outline-variant dark:border-dark-outline-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors"
-            >
-              {state.theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
-              <span>{state.theme === 'dark' ? 'Dark' : 'Light'}</span>
-            </button>
+          <div className="pt-5 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              © 2026 KILAJO
+            </div>
+
+            <BuilderLogo size="md" />
           </div>
         </div>
       </footer>

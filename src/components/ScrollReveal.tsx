@@ -35,7 +35,7 @@ export const Reveal: React.FC<RevealProps> = ({
     <motion.div
       initial={{ opacity: 0, x: offset.x, y: offset.y, scale: 0.985 }}
       whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.06 }}
+      viewport={{ once: true, amount: 0.02 }}
       transition={{
         duration,
         delay,
@@ -65,7 +65,7 @@ export const RevealGroup: React.FC<RevealGroupProps> = ({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.05 }}
+      viewport={{ once: true, amount: 0.02 }}
       variants={{
         hidden: {},
         visible: {

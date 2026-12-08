@@ -29,6 +29,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { ViewId } from '../types';
 import { Avatar } from './Avatar';
+import { BuilderLogo } from './BuilderLogo';
 
 interface NavGroup {
   label: string;
@@ -397,8 +398,13 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         </header>
 
         {/* Main Content Area */}
-        <main className="flex-1 px-4 lg:px-8 pt-5 lg:pt-6">
-          <div className="max-w-7xl mx-auto">{children}</div>
+        <main className="flex-1 px-4 lg:px-8 pt-5 lg:pt-6 flex flex-col">
+          <div className="max-w-7xl mx-auto w-full flex-1">{children}</div>
+
+          <footer className="max-w-7xl mx-auto w-full mt-10 pt-5 pb-4 border-t border-light-outline-variant/70 dark:border-dark-outline-variant/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <div>KILAJO Institutional Desk · 2026</div>
+            <BuilderLogo size="sm" />
+          </footer>
         </main>
       </div>
 

@@ -3,6 +3,7 @@ import { Shield, RotateCcw, Sun, Moon } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { Avatar } from '../components/Avatar';
 import { Reveal } from '../components/ScrollReveal';
+import { BuilderLogo } from '../components/BuilderLogo';
 
 export const SettingsView: React.FC = () => {
   const { state, toggleTheme, updateSettings, resetDemoWorkspace } = useApp();
@@ -150,6 +151,16 @@ export const SettingsView: React.FC = () => {
           <RotateCcw className="w-3.5 h-3.5" />
           <span>Reset Data</span>
         </button>
+      </section>
+      </Reveal>
+
+      {/* Platform Builder Credit */}
+      <Reveal delay={0.24} duration={1.0} distance={26}>
+      <section className="rounded-xl bg-light-surface-container-low/88 dark:bg-dark-surface-container/84 border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <span className="text-xs font-mono text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          KILAJO v1.0 · 2026
+        </span>
+        <BuilderLogo size="md" />
       </section>
       </Reveal>
     </div>

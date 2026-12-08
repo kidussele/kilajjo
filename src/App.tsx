@@ -32,6 +32,10 @@ import { SettingsView } from './views/SettingsView';
 const AppShell: React.FC = () => {
   const { activeView } = useApp();
 
+  React.useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [activeView]);
+
   if (activeView === 'home') {
     return (
       <motion.div
